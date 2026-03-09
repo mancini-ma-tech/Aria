@@ -75,16 +75,29 @@ class AriaEngine:
         # SALVATAGGIO: Scriviamo nel "diario" di Aria
         self.logger.log_data(data, status)
 
-# --- MAIN ---
-def main():
-    print("🌌 ARIA System v1.1 - Logging Attivo")
-    print(f"I dati verranno salvati in: {os.path.abspath(FILE_LOG)}\n")
-    
-    sensor = BiosensorSimulator()
-    aria = AriaEngine()
+# --- MAIN ENGINE LOOP ---
+if __name__ == "__main__":
+    # Inizializziamo i componenti
+    engine = AriaEngine()
+    sensors = BiosensorSimulator()
 
+    print("🚀 Motore di Analisi ARIA avviato...")
+    
     try:
         while True:
-            data = sensor.get_readings()
-            aria.analyze(data)
-            time.
+            # Recupera i dati dai sensori
+            data = sensors.get_readings()
+            # Analizza e salva i dati
+            engine.analyze(data)
+            # Aspetta 5 secondi (per non sovraccaricare la tua attenzione)
+            time.sleep(5)
+            
+    except KeyboardInterrupt:
+        # Questo intercetta quando premi CTRL+C
+        print("\n\n👋 Arresto manuale richiesto. Sto salvando le ultime analisi...")
+    except Exception as e:
+        # Questo intercetta qualsiasi altro errore imprevisto
+        print(f"\n❌ Errore imprevisto nel motore: {e}")
+    finally:
+        # Questo viene eseguito SEMPRE alla fine
+        print("🌙 Sistema Aria in modalità riposo. A presto, Massimiliano.")
