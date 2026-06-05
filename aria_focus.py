@@ -36,6 +36,10 @@ def avvia_guardiano():
     print("👁️ [ARIA]: Guardiano Vocale Online. Ti tengo d'occhio, Massi.")
     tempo_perso = 0
 
+    def avvia_guardiano():
+        print("👁️ [ARIA]: Guardiano Vocale Online. Ti tengo d'occhio, Massi.")
+        parla("Protocolli online. Salve Nephilim, i miei sensori sono attivi e veglio sul tuo sistema.")
+        tempo_perso = 0
     while True:
         finestra = ottieni_finestra_attiva()
 
