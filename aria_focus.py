@@ -28,7 +28,7 @@ def ottieni_finestra_attiva():
 
 # --- CONFIGURAZIONE ---
 SITI_PROIBITI = ["YouTube", "Twitch", "Netflix",
-                 "Splatoon", "TikTok", "Instagram"]
+                 "Splatoon", "TikTok", "Instagram", "VS Code", "Visual Studio Code", "Discord", "Reddit "]
 TEMPO_LIMITE_SECONDI = 1200  # 20 minuti di tolleranza
 
 
