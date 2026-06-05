@@ -27,19 +27,19 @@ def ottieni_finestra_attiva():
 
 
 # --- CONFIGURAZIONE ---
-SITI_PROIBITI = ["YouTube", "Twitch", "Netflix",
-                 "Splatoon", "TikTok", "Instagram", "VS Code", "Visual Studio Code", "Discord", "Reddit "]
-TEMPO_LIMITE_SECONDI = 1200  # 20 minuti di tolleranza
+SITI_PROIBITI = ["YouTube", "Twitch", "Netflix", "Splatoon", "TikTok",
+                 "Instagram", "VS Code", "Visual Studio Code", "Discord", "Reddit"]
+TEMPO_LIMITE_SECONDI = 5  # 20 minuti di tolleranza
 
 
 def avvia_guardiano():
     print("👁️ [ARIA]: Guardiano Vocale Online. Ti tengo d'occhio, Massi.")
+
+    # IL SALUTO DI AVVIO
+    parla("Protocolli online. Salve Nephilim, i miei sensori sono attivi e veglio sul tuo sistema.")
+
     tempo_perso = 0
 
-    def avvia_guardiano():
-        print("👁️ [ARIA]: Guardiano Vocale Online. Ti tengo d'occhio, Massi.")
-        parla("Protocolli online. Salve Nephilim, i miei sensori sono attivi e veglio sul tuo sistema.")
-        tempo_perso = 0
     while True:
         finestra = ottieni_finestra_attiva()
 
