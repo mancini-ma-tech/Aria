@@ -3,6 +3,8 @@ name: Build ARIA Presence APK
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'presence-mobile/**'
       - '.github/workflows/android-build.yml'
@@ -12,40 +14,53 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    name: Compile ARIA Presence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify project structure
+        run: |
+          test -f presence-mobile/settings.gradle.kts
+          test -f presence-mobile/app/build.gradle.kts
+          test -f presence-mobile/app/src/main/AndroidManifest.xml
+          echo "Project structure OK"
 
-      - name: Install Android SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+      - name: Verify Android SDK
+        run: |
+          echo "Android SDK: $ANDROID_HOME"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
+          echo "Android SDK OK"
 
-      - name: Setup Gradle
+      - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build ARIA Presence APK
         working-directory: presence-mobile
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Rename APK
+      - name: Prepare APK
         run: |
           mkdir -p output
           cp presence-mobile/app/build/outputs/apk/debug/app-debug.apk output/ARIA-Presence-v0.1.0.apk
+          ls -lh output/
 
-      - name: Upload APK
+      - name: Upload ARIA Presence APK
         uses: actions/upload-artifact@v4
         with:
           name: ARIA-Presence
           path: output/ARIA-Presence-v0.1.0.apk
+          if-no-files-found: error
+          retention-days: 30
